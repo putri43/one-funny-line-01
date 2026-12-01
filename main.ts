@@ -11,9 +11,15 @@ const LINE =
 
 // Hard gate from the competition rules: the entry must be 1-200 UTF-8
 // characters. Refuse to write anything invalid rather than risk a 0.
-if (LINE.length < 1 || LINE.length > 200 || LINE.trim().length === 0) {
-  throw new Error(`line is ${LINE.length} chars, outside the 1-200 gate`);
+function validateLine(line, min, max) {
+  if (line.length < min || line.length > max || line.trim().length === 0) {
+    throw new Error(
+      `line is ${line.length} chars, outside the ${min}-${max} gate`,
+    );
+  }
 }
+
+validateLine(LINE, 1, 200);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
